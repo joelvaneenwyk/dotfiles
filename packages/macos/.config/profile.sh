@@ -27,14 +27,25 @@ if [ "$(uname -s)" = Darwin ]; then
     # mas uses zsh with nounset. Give its Nix startup check an empty local
     # value off SSH. Limit unattended confirmation to mise unless overridden.
     topgrade() (
+        export SSH_CONNECTION="${SSH_CONNECTION-}"
         for _tg_arg in "$@"; do
             case "$_tg_arg" in
-                -y|--yes|--yes=*|-y?*)
-                    SSH_CONNECTION="${SSH_CONNECTION-}" command topgrade "$@"
-                    return $?
+                --) break ;;
+                --yes|--yes=*) ;;
+                --*) continue ;;
+                -*y*)
+                    # Only flags without values can precede y in a cluster.
+                    # For example, -vy opts in but -rdry sets the run type.
+                    _tg_flags=${_tg_arg#-}
+                    case "${_tg_flags%%y*}" in
+                        *[!tcnvkhV]*) continue ;;
+                    esac
                     ;;
+                *) continue ;;
             esac
+            command topgrade "$@"
+            return $?
         done
-        SSH_CONNECTION="${SSH_CONNECTION-}" command topgrade --yes mise "$@"
+        command topgrade --yes mise "$@"
     )
 fi
