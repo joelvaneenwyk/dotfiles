@@ -5,8 +5,8 @@ shellcheck = "latest"
 go = "latest"
 actionlint = "latest"
 act = "latest"
-npm = "10"
-node = "22"
+npm = "11"
+node = "24"
 
 # Error: 
 #   0: failed to install aqua:skaji/relocatable-perl@5.40.1.0

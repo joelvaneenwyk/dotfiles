@@ -1,17 +1,12 @@
 // For format details, see https://aka.ms/devcontainer.json. For config options, see the README at:
-// https://github.com/microsoft/vscode-dev-containers/tree/v0.202.5/containers/bash
+// https://github.com/devcontainers/images/tree/main/src/base-ubuntu
 {
     "name": "mycelio_dots",
     "runArgs": [
         "--init"
     ],
     "build": {
-        "dockerfile": "Dockerfile",
-        // Update 'VARIANT' to pick an Debian / Ubuntu OS version: debian-11, debian-10, debian-9, ubuntu-21.04, ubuntu-20.04, ubuntu-18.04
-        // Use Debian 11, Debian 9, Ubuntu 18.04 or Ubuntu 21.04 on local arm64/Apple Silicon
-        "args": {
-            "VARIANT": "ubuntu-21.04"
-        }
+        "dockerfile": "Dockerfile"
     },
     "customizations": {
         // Configure properties specific to VS Code.
@@ -44,9 +39,9 @@
     // Uncomment to connect as a non-root user. See https://aka.ms/vscode-remote/containers/non-root.
     "remoteUser": "vscode",
     "features": {
-        "docker-from-docker": "latest",
-        "git": "latest",
-        "git-lfs": "latest",
-        "sshd": "latest"
+        "ghcr.io/devcontainers/features/docker-outside-of-docker:1": {},
+        "ghcr.io/devcontainers/features/git:1": {},
+        "ghcr.io/devcontainers/features/git-lfs:1": {},
+        "ghcr.io/devcontainers/features/sshd:1": {}
     }
 }
