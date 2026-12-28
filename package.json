@@ -1,13 +1,18 @@
 {
     "name": "dotfiles",
-    "packageManager": "yarn@4.8.1+sha512.bc946f2a022d7a1a38adfc15b36a66a3807a67629789496c3714dd1703d2e6c6b1c69ff9ec3b43141ac7a1dd853b7685638eb0074300386a59c18df351ef8ff6",
+    "packageManager": "yarn@4.19.0+sha512.2cb9e5a36f7f11f2bc6ff444830d87368d419e0d83b6a0fb6077d3e6fed0f476c9514dff4ba4d84b049bd34ef32954e550f264ad2fbbfebcba6c89e869530bba",
     "scripts": {
         "lint": "yarn markdownlint-cli2 ."
     },
     "dependencies": {
         "@iktakahiro/markdown-it-katex": "^4.0.1",
-        "markdownlint-cli2": "^0.17.2",
-        "markdownlint-cli2-formatter-default": "^0.0.5",
+        "markdownlint-cli2": "^0.18.1",
+        "markdownlint-cli2-formatter-default": "^0.0.6",
         "markdownlint-rule-titlecase": "^0.1.0"
+    },
+    "resolutions": {
+        "js-yaml": "^4.3.2",
+        "markdown-it": "^14.3.3",
+        "katex": "^0.19.0"
     }
 }
