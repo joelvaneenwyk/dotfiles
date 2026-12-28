@@ -70,49 +70,49 @@ function Expand-File {
 
         # If older vresion is available, download and extract latest
         if (Test-Path -Path "$7za920/7za.exe" -PathType Leaf) {
-            $7z2601zip = Join-Path -Path "$script:StowArchivesDir" -ChildPath '7z2601-extra.7z'
-            $7z2601 = Join-Path -Path "$script:StowTempDir" -ChildPath '7z2601'
+            $sevenZipArchive = Join-Path -Path "$script:StowArchivesDir" -ChildPath '7z2606-extra.7z'
+            $sevenZipDir = Join-Path -Path "$script:StowTempDir" -ChildPath '7z2606'
 
             # Download latest version of 7zip
-            if (-not(Test-Path -Path "$7z2601zip" -PathType Leaf)) {
-                Get-File -Url 'https://github.com/ip7z/7zip/releases/download/26.01/7z2601-extra.7z' -Filename "$7z2601zip"
+            if (-not(Test-Path -Path "$sevenZipArchive" -PathType Leaf)) {
+                Get-File -Url 'https://github.com/ip7z/7zip/releases/download/26.06/7z2606-extra.7z' -Filename "$sevenZipArchive"
             }
 
             # Extract latest vesrion using old version
-            if (Test-Path -Path "$7z2601zip" -PathType Leaf) {
-                if (-not(Test-Path -Path "$7z2601/7za.exe" -PathType Leaf)) {
-                    & "$7za920/7za.exe" x "$7z2601zip" -aoa -o"$7z2601" -r -y | Out-Default
+            if (Test-Path -Path "$sevenZipArchive" -PathType Leaf) {
+                if (-not(Test-Path -Path "$sevenZipDir/7za.exe" -PathType Leaf)) {
+                    & "$7za920/7za.exe" x "$sevenZipArchive" -aoa -o"$sevenZipDir" -r -y | Out-Default
                 }
             }
         }
 
         # Specify latest version of 7zip so that we can use it below
-        if (Test-Path -Path "$7z2601/x64/7za.exe" -PathType Leaf) {
-            $7zip = "$7z2601/x64/7za.exe"
+        if (Test-Path -Path "$sevenZipDir/x64/7za.exe" -PathType Leaf) {
+            $7zip = "$sevenZipDir/x64/7za.exe"
         }
     }
     else {
-        $7z2601zip = Join-Path -Path "$script:StowArchivesDir" -ChildPath '7z2601-linux-x64.tar.xz'
-        $7z2601 = Join-Path -Path "$script:StowTempDir" -ChildPath '7z2601'
+        $sevenZipArchive = Join-Path -Path "$script:StowArchivesDir" -ChildPath '7z2606-linux-x64.tar.xz'
+        $sevenZipDir = Join-Path -Path "$script:StowTempDir" -ChildPath '7z2606'
 
         # Download 7zip that was stored in a zip file so that we can extract the latest version stored in 7z format
-        if (-not(Test-Path -Path "$7z2601zip" -PathType Leaf)) {
-            Get-File -Url 'https://github.com/ip7z/7zip/releases/download/26.01/7z2601-linux-x64.tar.xz' -Filename "$7z2601zip"
+        if (-not(Test-Path -Path "$sevenZipArchive" -PathType Leaf)) {
+            Get-File -Url 'https://github.com/ip7z/7zip/releases/download/26.06/7z2606-linux-x64.tar.xz' -Filename "$sevenZipArchive"
         }
 
         # Extract previous version of 7zipTempDir first
-        if (Test-Path -Path "$7z2601zip" -PathType Leaf) {
-            if ( -not(Test-Path -Path "$7z2601") ) {
-                New-Item -ItemType directory -Path "$7z2601" | Out-Null
+        if (Test-Path -Path "$sevenZipArchive" -PathType Leaf) {
+            if ( -not(Test-Path -Path "$sevenZipDir") ) {
+                New-Item -ItemType directory -Path "$sevenZipDir" | Out-Null
             }
 
-            if (-not(Test-Path -Path "$7z2601/7zz" -PathType Leaf)) {
-                tar -xvf "$7z2601zip" -C "$7z2601"
+            if (-not(Test-Path -Path "$sevenZipDir/7zz" -PathType Leaf)) {
+                tar -xvf "$sevenZipArchive" -C "$sevenZipDir"
             }
         }
 
-        if (Test-Path -Path "$7z2601/7zz" -PathType Leaf) {
-            $7zip = "$7z2601/7zz"
+        if (Test-Path -Path "$sevenZipDir/7zz" -PathType Leaf) {
+            $7zip = "$sevenZipDir/7zz"
         }
     }
 
@@ -387,9 +387,9 @@ function Install-Git {
         $script:StowGit = Join-Path -Path "$StowGitBinDir" -ChildPath 'git.exe'
 
         if (-not (Test-Path -Path "$script:StowGit" -PathType Leaf)) {
-            $gitFilename = 'MinGit-2.33.0.2-64-bit.zip'
+            $gitFilename = 'MinGit-2.56.1.2-64-bit.zip'
             $gitArchive = Join-Path -Path "$script:StowArchivesDir" -ChildPath "$gitFilename"
-            Get-File -Url "https://github.com/git-for-windows/git/releases/download/v2.33.0.windows.2/$gitFilename" -Filename "$gitArchive"
+            Get-File -Url "https://github.com/git-for-windows/git/releases/download/v2.56.1.windows.2/$gitFilename" -Filename "$gitArchive"
             Expand-File -Path "$gitArchive" -DestinationPath "$StowGitDir"
         }
     }
@@ -425,10 +425,10 @@ function Install-Perl {
     # that we always have a version to use.
     try {
         if (-not (Test-Path -Path "$script:StowTempDir/perl/portableshell.bat" -PathType Leaf)) {
-            $strawberryPerlVersion = '5.12.3.0'
-            $strawberryPerlArchive = "strawberry-perl-$strawberryPerlVersion-portable.zip"
-            $strawberyPerlUrl = "https://strawberryperl.com/download/$strawberryPerlVersion/$strawberryPerlArchive"
-            Get-File -Url "$strawberyPerlUrl" -Filename "$script:StowArchivesDir/$strawberryPerlArchive"
+            $strawberryPerlVersion = '5.42.3.2'
+            $strawberryPerlArchive = "strawberry-perl-$strawberryPerlVersion-64bit-portable.zip"
+            $strawberryPerlUrl = "https://github.com/StrawberryPerl/Perl-Dist-Strawberry/releases/download/SP_54232_64bit/$strawberryPerlArchive"
+            Get-File -Url "$strawberryPerlUrl" -Filename "$script:StowArchivesDir/$strawberryPerlArchive"
             Expand-File -Path "$script:StowArchivesDir/$strawberryPerlArchive" -DestinationPath "$script:StowTempDir/perl"
         }
     }
@@ -439,10 +439,10 @@ function Install-Perl {
 
 function Install-MSYS2 {
     $script:MsysTargetDir = "$script:StowTempDir/msys64"
-    $script:MsysArchive = "$script:StowArchivesDir/msys2.exe"
+    $script:MsysArchive = "$script:StowArchivesDir/msys2-base-x86_64-20261216.sfx.exe"
 
     if ( -not(Test-Path -Path "$script:MsysTargetDir/mingw64.exe" -PathType Leaf) ) {
-        $msysInstaller = 'https://github.com/msys2/msys2-installer/releases/download/2021-07-25/msys2-base-x86_64-20210725.sfx.exe'
+        $msysInstaller = 'https://github.com/msys2/msys2-installer/releases/download/2026-12-16/msys2-base-x86_64-20261216.sfx.exe'
 
         if ( -not(Test-Path -Path "$script:MsysArchive" -PathType Leaf) ) {
             Write-Host '::group::Download MSYS2'
@@ -452,7 +452,15 @@ function Install-MSYS2 {
 
         if ( -not(Test-Path -Path "$script:MsysTargetDir/usr/bin/bash.exe" -PathType Leaf) ) {
             Write-Host '::group::Install MSYS2'
-            Expand-File -Path "$script:MsysArchive" -Destination "$script:StowTempDir"
+            if ($IsWindows -or $ENV:OS) {
+                & "$script:MsysArchive" -y "-o$script:StowTempDir"
+                if ($LASTEXITCODE -ne 0) {
+                    throw "Failed to extract MSYS2 archive: $script:MsysArchive (exit code $LASTEXITCODE)"
+                }
+            }
+            else {
+                Expand-File -Path "$script:MsysArchive" -Destination "$script:StowTempDir"
+            }
             Write-Host '::endgroup::'
         }
     }

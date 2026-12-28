@@ -833,10 +833,10 @@ function install_oh_my_posh {
 
     font_base_name="JetBrains Mono"
     font_base_filename=${font_base_name// /}
-    font_url="https://github.com/ryanoasis/nerd-fonts/releases/download/v3.1.1/$font_base_filename.zip"
+    font_url="https://github.com/ryanoasis/nerd-fonts/releases/download/v3.5.1/$font_base_filename.zip"
     _fonts_path="$MYCELIO_HOME/.fonts"
 
-    if [ ! -f "$_fonts_path/JetBrains Mono Regular Nerd Font Complete.ttf" ]; then
+    if [ ! -f "$_fonts_path/JetBrainsMonoNerdFont-Regular.ttf" ]; then
         mkdir -p "$_fonts_path"
         run_task "font.jetbrains.get" get_file "$_fonts_path/$font_base_filename.zip" "$font_url"
 
@@ -1113,7 +1113,7 @@ function install_micro_text_editor() {
         _tmp_micro="$MYCELIO_TEMP/micro"
         mkdir -p "$_tmp_micro"
         rm -rf "$_tmp_micro"
-        run_task "micro.git.clone" git -c advice.detachedHead=false clone -b "v2.0.10" "https://github.com/zyedidia/micro" "$_tmp_micro"
+        run_task "micro.git.clone" git -c advice.detachedHead=false clone -b "v2.0.15" "https://github.com/micro-editor/micro.git" "$_tmp_micro"
 
         if (
             cd "$_tmp_micro"
@@ -1702,7 +1702,7 @@ function initialize_linux() {
 
     if [ ! -d "$MYCELIO_HOME/.asdf" ]; then
         if [ -x "$(command -v git)" ]; then
-            run_task "asdf.git.clone" git -c advice.detachedHead=false clone "https://github.com/asdf-vm/asdf.git" "$MYCELIO_HOME/.asdf" --branch "v0.8.1"
+            run_task "asdf.git.clone" git -c advice.detachedHead=false clone "https://github.com/asdf-vm/asdf.git" "$MYCELIO_HOME/.asdf" --branch "v0.15.0"
         else
             echo "Skipped 'asdf' install. Missing required 'git' tool."
         fi
