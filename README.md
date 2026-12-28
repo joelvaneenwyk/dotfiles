@@ -62,6 +62,7 @@ which itself was based on [xero/dotfiles](https://github.com/xero/dotfiles).
     - [Synology](#synology)
     - [Raspberry PI](#raspberry-pi)
     - [Secrets](#secrets)
+    - [Local AI folder exclusions](#local-ai-folder-exclusions)
   - [Introduction](#introduction)
   - [Management](#management)
   - [Implementation](#implementation)
@@ -210,6 +211,14 @@ If all worked, you should be able to clone one of your private repositories e.g.
 At this point if you want to change the origin to the SSH URL you can do so with:
 
 `git remote set-url origin "git@github.com:joelvaneenwyk/dotfiles.git"`
+
+### Local AI folder exclusions
+
+Run `task ai:init`, edit `~/.mycelio-private/ai-folders.txt` locally, then use
+`task ai:check` and `task ai:apply` to add Codex and Claude Code rules.
+Keep personal paths and generated settings out of Stow. See
+[local AI privacy](docs/ai-privacy.md) for the limits of these rules, direct
+Python commands and a Windows Sandbox option for stronger isolation.
 
 ## Introduction
 

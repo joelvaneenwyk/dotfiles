@@ -54,6 +54,29 @@ tasks:
     cmds:
       - cmd: corepack yarn lint
 
+  ai:init:
+    desc: Create a private folder list outside the checkout
+    cmds:
+      - task: ai:run
+        vars: { ACTION: init }
+
+  ai:check:
+    desc: Check local Codex and Claude Code rules without writing
+    cmds:
+      - task: ai:run
+        vars: { ACTION: check }
+
+  ai:apply:
+    desc: Add folder exclusions to local Codex and Claude Code settings
+    cmds:
+      - task: ai:run
+        vars: { ACTION: apply }
+
+  ai:run:
+    internal: true
+    cmds:
+      - cmd: '{{if eq OS "windows"}}python{{else}}python3{{end}} -I source/bin/ai_privacy.py {{.ACTION}}'
+
   git-clean:
     vars:
       CLOSE_STDIN: '{{if eq OS "windows"}}<nul{{else}}0<&-{{end}}'
