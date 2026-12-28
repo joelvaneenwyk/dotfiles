@@ -1,0 +1,14 @@
+<Configuration>
+    <Networking>Enable</Networking>
+    <ClipboardRedirection>Disable</ClipboardRedirection>
+    <AudioInput>Disable</AudioInput>
+    <VideoInput>Disable</VideoInput>
+    <PrinterRedirection>Disable</PrinterRedirection>
+    <MappedFolders>
+        <MappedFolder>
+            <HostFolder>%USERPROFILE%\AI-Workspace</HostFolder>
+            <SandboxFolder>C:\Workspace</SandboxFolder>
+            <ReadOnly>true</ReadOnly>
+        </MappedFolder>
+    </MappedFolders>
+</Configuration>

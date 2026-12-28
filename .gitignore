@@ -56,6 +56,14 @@ artifacts/
 # Any secrets or data we want to make sure never ends up on this repository
 secrets/
 
+# Machine-local AI exclusions and user settings (including editor backups)
+.mycelio-private/
+ai-folders.txt*
+.codex/config.toml*
+.claude/settings.json*
+.claude/settings.local.json*
+__pycache__/
+
 # Perl intermediate files
 _Inline/
 

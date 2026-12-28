@@ -26,6 +26,7 @@ nav:
   - Platforms: platform.md
   - GNU Stow: gnu-stow-overview.md
   - Home Directory: home-overview.md
+  - Local AI Privacy: ai-privacy.md
   - WSL: wsl.md
   - Docker Troubleshooting: docker-troubleshooting.md
   - Troubleshooting: dotfiles-troubleshooting.md
