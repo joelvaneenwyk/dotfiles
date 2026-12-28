@@ -3,7 +3,8 @@
 set -eu
 profile="$(dirname "$0")/../packages/macos/.config/profile.sh"
 tmp=$(mktemp -d)
-trap 'rm -f "$tmp/topgrade" && rmdir "$tmp"' EXIT
+trap 'rm -f "$tmp/topgrade" "$tmp/opt/ruby/bin/ruby" && rmdir "$tmp/opt/ruby/bin" "$tmp/opt/ruby" "$tmp/opt" "$tmp"' EXIT
+mkdir -p "$tmp/opt/ruby/bin"
 cat > "$tmp/topgrade" <<'EOF'
 #!/bin/sh
 printf '<%s>' "$@"
@@ -20,9 +21,9 @@ check_args() {
     fi
 }
 
+HOMEBREW_PREFIX=$tmp
 (
     HOME=$tmp
-    HOMEBREW_PREFIX=$tmp
     PATH=$tmp
     uname() { printf 'Darwin\n'; }
     # shellcheck source=packages/macos/.config/profile.sh
@@ -35,4 +36,29 @@ check_args() {
     check_args '<--yes=git_repos>' --yes=git_repos
     check_args '<--yes><mise><-rdry>' -rdry
     check_args '<--yes><mise><--dry-run>' --dry-run
+)
+
+# An Intel or custom Homebrew installation may not have run brew shellenv.
+cat > "$tmp/opt/ruby/bin/ruby" <<'EOF'
+#!/bin/sh
+printf '%s' "$HOME/gems/bin"
+EOF
+chmod +x "$tmp/opt/ruby/bin/ruby"
+(
+    HOME=$tmp
+    PATH=$tmp
+    unset HOMEBREW_PREFIX PNPM_HOME
+    uname() { printf 'Darwin\n'; }
+    brew() { [ "$1" = --prefix ] && printf '%s\n' "$tmp"; }
+    # shellcheck source=packages/macos/.config/profile.sh
+    . "$profile"
+    # shellcheck source=packages/macos/.config/profile.sh
+    . "$profile"
+    [ "$PATH" = "$tmp:$tmp/gems/bin" ]
+    [ -z "${HOMEBREW_PREFIX+x}" ]
+    PATH=$tmp
+    HOMEBREW_PREFIX=$tmp/elsewhere
+    # shellcheck source=packages/macos/.config/profile.sh
+    . "$profile"
+    [ "$PATH" = "$tmp" ]
 )
