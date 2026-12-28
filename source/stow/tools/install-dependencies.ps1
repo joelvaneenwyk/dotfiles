@@ -452,7 +452,15 @@ function Install-MSYS2 {
 
         if ( -not(Test-Path -Path "$script:MsysTargetDir/usr/bin/bash.exe" -PathType Leaf) ) {
             Write-Host '::group::Install MSYS2'
-            Expand-File -Path "$script:MsysArchive" -Destination "$script:StowTempDir"
+            if ($IsWindows -or $ENV:OS) {
+                & "$script:MsysArchive" -y "-o$script:StowTempDir"
+                if ($LASTEXITCODE -ne 0) {
+                    throw "Failed to extract MSYS2 archive: $script:MsysArchive (exit code $LASTEXITCODE)"
+                }
+            }
+            else {
+                Expand-File -Path "$script:MsysArchive" -Destination "$script:StowTempDir"
+            }
             Write-Host '::endgroup::'
         }
     }
