@@ -1,0 +1,4 @@
+# Topgrade 18+ should report failures after one attempt.
+[misc]
+ask_retry = false
+auto_retry = 0
