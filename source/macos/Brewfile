@@ -1,7 +1,7 @@
 cask_args appdir: "/Applications"
 
 tap "neovim/neovim"
-tap "koekeishiya/formulae"
+tap "asmvik/formulae"
 
 brew "cask"
 
@@ -15,8 +15,8 @@ brew "mas"
 brew "fd"
 brew "fish"
 brew "hub"
-brew "koekeishiya/formulae/skhd"
-brew "koekeishiya/formulae/yabai"
+brew "asmvik/formulae/skhd"
+brew "asmvik/formulae/yabai"
 brew "neovim"
 brew "ripgrep"
 
